@@ -1,6 +1,6 @@
 class Solution {
-    public int[] sortColors(int[] nums) {
-        for(int i=0;i<nums.length-1;i++){
+    public void sortColors(int[] nums) {
+        for(int i=0;i<nums.length;i++){
             for(int j=i;j<nums.length;j++){
                 if(nums[i]>nums[j]){
                     int temp=nums[j];
@@ -9,6 +9,5 @@ class Solution {
                 }
             }
         }
-        return nums;
     }
 }
