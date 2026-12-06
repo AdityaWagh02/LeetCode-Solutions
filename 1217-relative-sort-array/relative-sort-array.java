@@ -1,45 +1,32 @@
 class Solution {
     public int[] relativeSortArray(int[] arr1, int[] arr2) {
-        
-    HashMap<Integer, Integer> map= new HashMap<>();
-    //Part1 I  store  here the key=number, val= no.of count 
-    for( int i=0;i<arr1.length;i++){
-        int x=arr1[i];
-        if(!map.containsKey(x)){
-            map.put(x,1 ); //why 1? - count at least 1
+
+        int[] count = new int[1001];
+
+        // Part 1: count occurrences
+        for (int x : arr1) {
+            count[x]++;
         }
-        else{
-            map.put(x,map.get(x)+1 );
-        }
-    }
 
+        int[] result = new int[arr1.length];
+        int idx = 0;
 
-    //part 2
-    int result[]= new int[arr1.length];
-    int idx=0;
-    for( int i=0;i<arr2.length;i++){
-    int val=arr2[i];
-    int count=map.get(val);
-
-    for( int j=0;j<count;j++){
-        result[idx]=val;
-        idx++;
-    }
-
-    map.remove(val);
-    }
-
-
- // Part 3: leftovers in ascending order
-        for (int num = 0; num <= 1000; num++) {
-            if (map.containsKey(num)) {
-                int count = map.get(num);
-                for (int k = 0; k < count; k++) {
-                    result[idx] = num;
-                    idx++;
-                }
+        // Part 2: follow the order of arr2
+        for (int val : arr2) {
+            while (count[val] > 0) {
+                result[idx++] = val;
+                count[val]--;
             }
         }
-    return result;
+
+        // Part 3: leftovers in ascending order
+        for (int num = 0; num <= 1000; num++) {
+            while (count[num] > 0) {
+                result[idx++] = num;
+                count[num]--;
+            }
+        }
+
+        return result;
     }
 }
