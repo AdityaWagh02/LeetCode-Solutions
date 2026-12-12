@@ -1,17 +1,27 @@
+import java.util.Arrays;
+
 class Solution {
     public int[] smallerNumbersThanCurrent(int[] nums) {
-        int n=nums.length;
-        int[] ans=new int[n];
 
-        for( int i=0;i<n;i++){
-            int count=0;
-            for( int j=0;j<n;j++){
-                if(nums[i]>nums[j]){
-                    count++;
-                }
-                ans[i]=count;
+        int n = nums.length;
+        int[] sorted = nums.clone();
+        int[] ans = new int[n];
+
+        Arrays.sort(sorted);
+
+        for (int i = 0; i < n; i++) {
+            ans[i] = firstOccurrence(sorted, nums[i]);
+        }
+
+        return ans;
+    }
+
+    public int firstOccurrence(int[] sorted, int target) {
+        for (int i = 0; i < sorted.length; i++) {
+            if (sorted[i] == target) {
+                return i;
             }
         }
-        return ans;
+        return -1;
     }
 }
