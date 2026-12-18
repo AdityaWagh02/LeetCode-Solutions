@@ -5,16 +5,17 @@ class Solution {
         }
 
         int[] count = new int[26];
-        for (int i = 0; i < s.length(); i++) {
-            count[s.charAt(i) - 'a']++;
-            count[t.charAt(i) - 'a']--;
+        
+        for (char c : s.toCharArray()) {
+            count[c - 'a']++;
         }
-
-        for (int c : count) {
-            if (c != 0) {
+        
+        for (char c : t.toCharArray()) {
+            if (--count[c - 'a'] < 0) {
                 return false;
             }
         }
+
         return true;
     }
 }
