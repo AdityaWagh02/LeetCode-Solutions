@@ -15,7 +15,7 @@
 
             arr[r - 'a']--;
 
-            if (arr[r - 'a'] < 0) {
+            if (arr[r - 'a'] < 0) {//if i want to match each and every then i will use == now i just want to check it contains or not
                 return false;
             }
         }
