@@ -6,7 +6,7 @@ class Solution {
             if(i>maxSum){
                 return false;
             }
-            maxSum=Math.max(maxSum,i+nums[i]);
+            maxSum=Math.max(maxSum,i+nums[i]);// we add i because in array indesx start from 0
         }
 
         return true;
